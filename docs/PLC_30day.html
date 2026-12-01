@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>30-Day Delta WPLSoft PLC Programming Challenge</title>
+<style>
+  @page {
+    size: letter portrait;
+    margin: 15mm;
+  }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    line-height: 1.35;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+  h1 {
+    text-align: center;
+    color: #0b4f8a;
+    font-size: 20pt;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .subtitle {
+    text-align: center;
+    font-size: 10pt;
+    color: #555;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #0b4f8a;
+    padding-bottom: 10px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .card {
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 10px;
+    background-color: #fafafa;
+    page-break-inside: avoid;
+  }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    color: #0b4f8a;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+    font-size: 10pt;
+  }
+  .card-body {
+    font-size: 9.5pt;
+    margin-bottom: 5px;
+  }
+  .card-footer {
+    font-size: 8.5pt;
+    font-weight: bold;
+    color: #333;
+    background: #eef3f8;
+    padding: 3px 5px;
+    border-radius: 3px;
+  }
+  code {
+    font-family: Consolas, monospace;
+    background: #e0e0e0;
+    padding: 1px 3px;
+    border-radius: 2px;
+  }
+</style>
+</head>
+<body>
+
+<h1>30-Day WPLSoft PLC Practice Guide</h1>
+<div class="subtitle">Complete Practical Curriculum | Delta DVP Series Architecture</div>
+
+<div class="grid">
+  <!-- Day 1 -->
+  <div class="card">
+    <div class="card-header"><span>Day 01 | Sep 10</span><span>Traditional Motor Latch (DOL)</span></div>
+    <div class="card-body">Start PB (<code>X0</code>) latches Motor (<code>Y0</code>); Stop NC PB (<code>X1</code>) unlatches it. Must use standard parallel branch seal-in, strictly avoiding <code>SET</code>/<code>RST</code>.</div>
+    <div class="card-footer">Instructions: LD, OR, ANI, OUT</div>
+  </div>
+
+  <!-- Day 2 -->
+  <div class="card">
+    <div class="card-header"><span>Day 02 | Sep 11</span><span>Fwd/Rev Motor Interlock</span></div>
+    <div class="card-body">Forward (<code>X0</code> &rarr; <code>Y0</code>) and Reverse (<code>X2</code> &rarr; <code>Y1</code>). Prevent simultaneous activation using mutual NC contacts and a shared master Stop (<code>X1</code>).</div>
+    <div class="card-footer">Instructions: LD, LDI, SET, RST</div>
+  </div>
+
+  <!-- Day 3 -->
+  <div class="card">
+    <div class="card-header"><span>Day 03 | Sep 12</span><span>Dual-Hand Safety Press</span></div>
+    <div class="card-body">Hydraulic Press (<code>Y0</code>) operates only if PB 1 (<code>X0</code>) and PB 2 (<code>X1</code>) are pressed within 500ms of each other to ensure operator hand clearance.</div>
+    <div class="card-footer">Instructions: TMR (100ms base), AND, OUT</div>
+  </div>
+
+  <!-- Day 4 -->
+  <div class="card">
+    <div class="card-header"><span>Day 04 | Sep 13</span><span>Single-Button Toggle (Flip-Flop)</span></div>
+    <div class="card-body">A single momentary push button (<code>X0</code>) toggles work lamp (<code>Y0</code>) ON upon first press, and OFF on the subsequent press.</div>
+    <div class="card-footer">Instructions: PLS, ALT (or discrete XOR)</div>
+  </div>
+
+  <!-- Day 5 -->
+  <div class="card">
+    <div class="card-header"><span>Day 05 | Sep 14</span><span>Master E-Stop Zone Control</span></div>
+    <div class="card-body">Three independent station outputs (<code>Y0</code>–<code>Y2</code>) operate under standard conditions. A master E-stop (<code>X0</code>) instantly cuts power using master control relays.</div>
+    <div class="card-footer">Instructions: MC, MCR</div>
+  </div>
+
+  <!-- Day 6 -->
+  <div class="card">
+    <div class="card-header"><span>Day 06 | Sep 15</span><span>Conveyor Siren Pre-Warning</span></div>
+    <div class="card-body">Start PB sounds an alarm horn (<code>Y0</code>) for 5 seconds (<code>T0 K50</code>), after which the horn silences and the main conveyor drive (<code>Y1</code>) starts.</div>
+    <div class="card-footer">Instructions: TMR, ANI, LD</div>
+  </div>
+
+  <!-- Day 7 -->
+  <div class="card">
+    <div class="card-header"><span>Day 07 | Sep 16</span><span>Flashing Hazard Beacon</span></div>
+    <div class="card-body">When fault sensor (<code>X0</code>) activates, oscillate a warning strobe (<code>Y0</code>) at exactly 1 Hz (0.5s ON, 0.5s OFF) continuously until acknowledged.</div>
+    <div class="card-footer">Instructions: TMR cascade / M1013</div>
+  </div>
+
+  <!-- Day 8 -->
+  <div class="card">
+    <div class="card-header"><span>Day 08 | Sep 17</span><span>Off-Delay Ventilation Fan</span></div>
+    <div class="card-body">Turning OFF industrial oven (<code>X0</code>) must keep the exhaust cooling fan (<code>Y0</code>) running for an additional 15 seconds before final shutdown.</div>
+    <div class="card-footer">Instructions: TMR, LDF, SET, RST</div>
+  </div>
+
+  <!-- Day 9 -->
+  <div class="card">
+    <div class="card-header"><span>Day 09 | Sep 18</span><span>Star-Delta Motor Transition</span></div>
+    <div class="card-body">Start PB activates Main (<code>Y0</code>) & Star (<code>Y1</code>). After 6s, Star disconnects, and Delta (<code>Y2</code>) connects with a 50ms anti-short-circuit pause.</div>
+    <div class="card-footer">Instructions: TMR, NC interlocks, OUT</div>
+  </div>
+
+  <!-- Day 10 -->
+  <div class="card">
+    <div class="card-header"><span>Day 10 | Sep 19</span><span>3-Stage Cascaded Pump Start</span></div>
+    <div class="card-body">Master start energizes Pump 1 (<code>Y0</code>) instantly, Pump 2 (<code>Y1</code>) after 7s, and Pump 3 (<code>Y2</code>) after 14s to avoid excessive electrical inrush.</div>
+    <div class="card-footer">Instructions: TMR (Cascaded), OUT</div>
+  </div>
+
+  <!-- Day 11 -->
+  <div class="card">
+    <div class="card-header"><span>Day 11 | Sep 20</span><span>Parts Batch Counter</span></div>
+    <div class="card-body">Proximity switch (<code>X0</code>) registers parts into <code>C0</code>. When count hits 20, feed conveyor (<code>Y0</code>) stops and "Batch Complete" lamp (<code>Y1</code>) turns on.</div>
+    <div class="card-footer">Instructions: CNT, RST, LD=</div>
+  </div>
+
+  <!-- Day 12 -->
+  <div class="card">
+    <div class="card-header"><span>Day 12 | Sep 21</span><span>High-Speed Reject Sorter</span></div>
+    <div class="card-body">Optical reject sensor (<code>X0</code>) counts bad units. Upon every 5th reject, fire pneumatic ram (<code>Y0</code>) for 1.5s, then automatically reset the counter.</div>
+    <div class="card-footer">Instructions: CNT, TMR, RST</div>
+  </div>
+
+  <!-- Day 13 -->
+  <div class="card">
+    <div class="card-header"><span>Day 13 | Sep 22</span><span>Up/Down Garage Counter</span></div>
+    <div class="card-body">Entry gate sensor (<code>X0</code>) increments tally; exit sensor (<code>X1</code>) decrements tally. If vehicle count reaches 50, light up the "LOT FULL" sign (<code>Y0</code>).</div>
+    <div class="card-footer">Instructions: INC, DEC, CMP / Comparison</div>
+  </div>
+
+  <!-- Day 14 -->
+  <div class="card">
+    <div class="card-header"><span>Day 14 | Sep 23</span><span>Preventive Maintenance Lockout</span></div>
+    <div class="card-body">Accumulate operating cycles of machine (<code>Y0</code>). After 1,000 completed cycles, lockout further operation and activate service beacon (<code>Y2</code>).</div>
+    <div class="card-footer">Instructions: CNT, SET, RST</div>
+  </div>
+
+  <!-- Day 15 -->
+  <div class="card">
+    <div class="card-header"><span>Day 15 | Sep 24</span><span>Bottle Fill & Cap Sequencer</span></div>
+    <div class="card-body">Sensor (<code>X0</code>) detects bottle &rarr; stops conveyor (<code>Y0</code>) &rarr; opens valve (<code>Y1</code>) for 3s &rarr; activates capper (<code>Y2</code>) for 2s &rarr; restarts conveyor.</div>
+    <div class="card-footer">Instructions: TMR, SET, RST, Flags</div>
+  </div>
+
+  <!-- Day 16 -->
+  <div class="card">
+    <div class="card-header"><span>Day 16 | Sep 25</span><span>Alternating Duty/Standby Pumps</span></div>
+    <div class="card-body">Main level switch (<code>X0</code>) triggers Pump A (<code>Y0</code>) on odd cycles, and Pump B (<code>Y1</code>) on even cycles to equalize mechanical wear over time.</div>
+    <div class="card-footer">Instructions: PLS, ALT, AND</div>
+  </div>
+
+  <!-- Day 17 -->
+  <div class="card">
+    <div class="card-header"><span>Day 17 | Sep 26</span><span>Pedestrian Crosswalk Priority</span></div>
+    <div class="card-body">Traffic cycle: Green (25s), Yellow (4s), Red (20s). If pedestrian push button (<code>X0</code>) is pressed during Green, reduce remaining Green to 5s.</div>
+    <div class="card-footer">Instructions: TMR, MOV, Comparison</div>
+  </div>
+
+  <!-- Day 18 -->
+  <div class="card">
+    <div class="card-header"><span>Day 18 | Sep 27</span><span>3-Floor Elevator Dispatcher</span></div>
+    <div class="card-body">Floor call buttons (<code>X1</code>–<code>X3</code>) move cabin Motor Up (<code>Y0</code>) or Down (<code>Y1</code>) until position limit switches (<code>X4</code>–<code>X6</code>) match target floor register.</div>
+    <div class="card-footer">Instructions: CMP, MOV, Interlocks</div>
+  </div>
+
+  <!-- Day 19 -->
+  <div class="card">
+    <div class="card-header"><span>Day 19 | Sep 28</span><span>Automated Agitation Washer</span></div>
+    <div class="card-body">Fill tank via (<code>Y0</code>) to level (<code>X0</code>). Agitate (alternating <code>Y1</code> Fwd / <code>Y2</code> Rev every 3s) for 30s total, followed by complete drain via (<code>Y3</code>) for 10s.</div>
+    <div class="card-footer">Instructions: TMR, CNT, SET, RST</div>
+  </div>
+
+  <!-- Day 20 -->
+  <div class="card">
+    <div class="card-header"><span>Day 20 | Sep 29</span><span>Pneumatic Pick-and-Place (A+ B+ A- B-)</span></div>
+    <div class="card-body">Execute strict step sequence: Extend Cylinder A (<code>Y0</code>), Extend B (<code>Y1</code>), Retract A, Retract B using confirmation magnetic reeds (<code>X0</code>–<code>X3</code>).</div>
+    <div class="card-footer">Instructions: Step Ladder (STL) / Sequencer</div>
+  </div>
+
+  <!-- Day 21 -->
+  <div class="card">
+    <div class="card-header"><span>Day 21 | Sep 30</span><span>Recipe Timer Preset Selector</span></div>
+    <div class="card-body">Selector switch inputs (<code>X0</code>=Recipe A, <code>X1</code>=Recipe B) load different batch fill durations (10s vs 25s) dynamically into timer data register <code>D0</code>.</div>
+    <div class="card-footer">Instructions: MOV, TMR T0 D0</div>
+  </div>
+
+  <!-- Day 22 -->
+  <div class="card">
+    <div class="card-header"><span>Day 22 | Oct 01</span><span>Analog Level Scaling & High Alarm</span></div>
+    <div class="card-body">Read raw tank level from analog input <code>D100</code> (0–4000). Mathematically scale value to 0–100% in <code>D102</code>. Trigger High Alarm beacon (<code>Y0</code>) if level > 85%.</div>
+    <div class="card-footer">Instructions: SCL / MUL, DIV, LD></div>
+  </div>
+
+  <!-- Day 23 -->
+  <div class="card">
+    <div class="card-header"><span>Day 23 | Oct 02</span><span>Temperature Threshold Cutout</span></div>
+    <div class="card-body">Monitor raw RTD input register <code>D110</code>. Turn cooling fan (<code>Y0</code>) ON at &gt; 60°C; trip system E-Stop lockout and pilot lamp (<code>Y1</code>) if temperature &gt; 90°C.</div>
+    <div class="card-footer">Instructions: LD>=, LD<, OUT</div>
+  </div>
+
+  <!-- Day 24 -->
+  <div class="card">
+    <div class="card-header"><span>Day 24 | Oct 03</span><span>Shift Production Hourly Logger</span></div>
+    <div class="card-body">Log part counts continuously into <code>D200</code>. On shift pulse signal, copy the current tally into archive register <code>D201</code> and clear <code>D200</code> for next run.</div>
+    <div class="card-footer">Instructions: MOV, BMOV, RST</div>
+  </div>
+
+  <!-- Day 25 -->
+  <div class="card">
+    <div class="card-header"><span>Day 25 | Oct 04</span><span>Yield & Defect Percentage Math</span></div>
+    <div class="card-body">Given Total Units in <code>D0</code> and Rejects in <code>D1</code>, compute yield percentage using the formula: Yield = ((Total - Rejects) * 100) / Total into register <code>D2</code>.</div>
+    <div class="card-footer">Instructions: SUB, MUL, DIV</div>
+  </div>
+
+  <!-- Day 26 -->
+  <div class="card">
+    <div class="card-header"><span>Day 26 | Oct 05</span><span>Conveyor Jam Detection</span></div>
+    <div class="card-body">If photocell (<code>X0</code>) stays continuously covered for more than 3 seconds while main motor (<code>Y0</code>) is commanded ON, stop line and sound Jam Siren (<code>Y1</code>).</div>
+    <div class="card-footer">Instructions: TMR, AND, RST</div>
+  </div>
+
+  <!-- Day 27 -->
+  <div class="card">
+    <div class="card-header"><span>Day 27 | Oct 06</span><span>Motor Start Pulse Auto-Lubrication</span></div>
+    <div class="card-body">Detect rising edge of motor start switch (<code>PLS X0</code>). For every 50 motor starts accumulated, trigger an automated lube pump (<code>Y0</code>) for 10 seconds.</div>
+    <div class="card-footer">Instructions: PLS, CNT, TMR, RST</div>
+  </div>
+
+  <!-- Day 28 -->
+  <div class="card">
+    <div class="card-header"><span>Day 28 | Oct 07</span><span>BCD Security Code Interlock</span></div>
+    <div class="card-body">Read 8-bit digital inputs (<code>X0</code>–<code>X7</code>) from physical thumbwheel switches. If entered value equals passkey constant <code>K1234</code>, energize gate lock (<code>Y0</code>).</div>
+    <div class="card-footer">Instructions: BIN, LD=, SET</div>
+  </div>
+
+  <!-- Day 29 -->
+  <div class="card">
+    <div class="card-header"><span>Day 29 | Oct 08</span><span>FIFO 3-Slot Part Shift Register</span></div>
+    <div class="card-body">Track status of parts across 3 conveyor detection zones. Shift status bits sequentially to next buffer zone on every index pulse from photo-eye (<code>X0</code>).</div>
+    <div class="card-footer">Instructions: SFTL, SFTR</div>
+  </div>
+
+  <!-- Day 30 -->
+  <div class="card">
+    <div class="card-header"><span>Day 30 | Oct 09</span><span>Dual-Silo Batch Mixing Automation</span></div>
+    <div class="card-body">Integrated system: Dispense Silo A (<code>Y0</code>) & B (<code>Y1</code>) to weight target, run mixer (<code>Y2</code>) for 20s, monitor temperature via <code>D0</code>, and open discharge (<code>Y3</code>).</div>
+    <div class="card-footer">Instructions: MC/MCR, TMR, CMP, RST</div>
+  </div>
+</div>
+
+</body>
+</html>
